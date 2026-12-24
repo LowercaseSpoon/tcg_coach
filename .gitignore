@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+experiments/scanner/.venv/
+experiments/scanner/cache/
+experiments/scanner/out/
+experiments/scanner/photos/
+__pycache__/

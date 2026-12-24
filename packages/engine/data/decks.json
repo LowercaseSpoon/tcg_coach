@@ -1,0 +1,267 @@
+{
+ "zoroark": {
+  "source": "https://limitlesstcg.com/decks/list/32027",
+  "cards": [
+   {
+    "id": "sv09-097",
+    "name": "N's Zorua",
+    "count": 4
+   },
+   {
+    "id": "sv09-098",
+    "name": "N's Zoroark ex",
+    "count": 4
+   },
+   {
+    "id": "sv06-095",
+    "name": "Munkidori",
+    "count": 2
+   },
+   {
+    "id": "sv06.5-039",
+    "name": "Pecharunt ex",
+    "count": 2
+   },
+   {
+    "id": "me02.5-155",
+    "name": "N's Zekrom",
+    "count": 2
+   },
+   {
+    "id": "me02.5-142",
+    "name": "Fezandipiti ex",
+    "count": 1
+   },
+   {
+    "id": "me03-062",
+    "name": "Meowth ex",
+    "count": 1
+   },
+   {
+    "id": "me02.5-016",
+    "name": "Budew",
+    "count": 1
+   },
+   {
+    "id": "me01-119",
+    "name": "Lillie's Determination",
+    "count": 4
+   },
+   {
+    "id": "me01-114",
+    "name": "Boss's Orders",
+    "count": 3
+   },
+   {
+    "id": "sv08.5-112",
+    "name": "Janine's Secret Art",
+    "count": 1
+   },
+   {
+    "id": "sv09-143",
+    "name": "Black Belt's Training",
+    "count": 1
+   },
+   {
+    "id": "me03-076",
+    "name": "Judge",
+    "count": 1
+   },
+   {
+    "id": "sv08-170",
+    "name": "Cyrano",
+    "count": 1
+   },
+   {
+    "id": "sv09-153",
+    "name": "N's PP Up",
+    "count": 4
+   },
+   {
+    "id": "me01-131",
+    "name": "Ultra Ball",
+    "count": 4
+   },
+   {
+    "id": "sv05-144",
+    "name": "Buddy-Buddy Poffin",
+    "count": 4
+   },
+   {
+    "id": "me03-081",
+    "name": "Poké Pad",
+    "count": 2
+   },
+   {
+    "id": "me02.5-196",
+    "name": "Night Stretcher",
+    "count": 2
+   },
+   {
+    "id": "sv06-163",
+    "name": "Secret Box",
+    "count": 1
+   },
+   {
+    "id": "me04-082",
+    "name": "Special Red Card",
+    "count": 1
+   },
+   {
+    "id": "sv08.5-095",
+    "name": "Binding Mochi",
+    "count": 2
+   },
+   {
+    "id": "sv10-180",
+    "name": "Team Rocket's Watchtower",
+    "count": 2
+   },
+   {
+    "id": "sv09-152",
+    "name": "N's Castle",
+    "count": 1
+   },
+   {
+    "id": "sv08-177",
+    "name": "Gravity Mountain",
+    "count": 1
+   },
+   {
+    "id": "mee-015",
+    "name": "Darkness Energy",
+    "count": 8
+   }
+  ]
+ },
+ "dragapult": {
+  "source": "https://limitlesstcg.com/decks/list/30015",
+  "cards": [
+   {
+    "id": "sv06-128",
+    "name": "Dreepy",
+    "count": 4
+   },
+   {
+    "id": "sv06-129",
+    "name": "Drakloak",
+    "count": 4
+   },
+   {
+    "id": "sv06-130",
+    "name": "Dragapult ex",
+    "count": 3
+   },
+   {
+    "id": "me02.5-016",
+    "name": "Budew",
+    "count": 2
+   },
+   {
+    "id": "sv06-095",
+    "name": "Munkidori",
+    "count": 2
+   },
+   {
+    "id": "sv05-128",
+    "name": "Dunsparce",
+    "count": 1
+   },
+   {
+    "id": "sv05-129",
+    "name": "Dudunsparce",
+    "count": 1
+   },
+   {
+    "id": "sv09-121",
+    "name": "Dudunsparce ex",
+    "count": 1
+   },
+   {
+    "id": "me03-062",
+    "name": "Meowth ex",
+    "count": 1
+   },
+   {
+    "id": "me02.5-142",
+    "name": "Fezandipiti ex",
+    "count": 1
+   },
+   {
+    "id": "me01-119",
+    "name": "Lillie's Determination",
+    "count": 4
+   },
+   {
+    "id": "me01-114",
+    "name": "Boss's Orders",
+    "count": 3
+   },
+   {
+    "id": "sv07-133",
+    "name": "Crispin",
+    "count": 2
+   },
+   {
+    "id": "me03-084",
+    "name": "Rosa's Encouragement",
+    "count": 1
+   },
+   {
+    "id": "me03-076",
+    "name": "Judge",
+    "count": 1
+   },
+   {
+    "id": "sv05-144",
+    "name": "Buddy-Buddy Poffin",
+    "count": 4
+   },
+   {
+    "id": "me03-081",
+    "name": "Poké Pad",
+    "count": 4
+   },
+   {
+    "id": "me03-071",
+    "name": "Crushing Hammer",
+    "count": 4
+   },
+   {
+    "id": "me01-131",
+    "name": "Ultra Ball",
+    "count": 3
+   },
+   {
+    "id": "me02.5-196",
+    "name": "Night Stretcher",
+    "count": 2
+   },
+   {
+    "id": "sv06-165",
+    "name": "Unfair Stamp",
+    "count": 1
+   },
+   {
+    "id": "me01-127",
+    "name": "Risky Ruins",
+    "count": 2
+   },
+   {
+    "id": "mee-013",
+    "name": "Psychic Energy",
+    "count": 3
+   },
+   {
+    "id": "mee-010",
+    "name": "Fire Energy",
+    "count": 3
+   },
+   {
+    "id": "mee-015",
+    "name": "Darkness Energy",
+    "count": 3
+   }
+  ]
+ }
+}
