@@ -48,7 +48,7 @@ On Windows, use `.venv\Scripts\python` wherever this page says `.venv/bin/python
 .venv/bin/python fetch_refs.py
 .venv/bin/python fetch_sets.py
 ```
-`fetch_refs.py` gets about 26,000 small card images from TCGdex. Expect roughly 35 minutes. If it stops, run it again and it carries on. A few "404 Not Found" lines are normal.
+`fetch_refs.py` gets about 26,000 small card images from TCGdex. On a fresh clone this took 38 minutes. If it stops, run it again and it carries on. A few "404 Not Found" lines are normal. After both downloads, the cache is about 900 MB.
 
 ### Scan your own photo
 1. Put a `.jpg` in `experiments/scanner/photos`. Create the folder if it isn't there.
@@ -58,7 +58,7 @@ On Windows, use `.venv\Scripts\python` wherever this page says `.venv/bin/python
    ```
 3. Open `out/real_my_photo.jpg` to see the result. Details are in `out/real.json`.
 
-The first run also builds the matching indexes, which takes several minutes. After that, expect roughly 10 to 30 seconds per photo, plus 1 to 2 seconds per card.
+The first run also builds the matching indexes. On a fresh clone that took about 4 minutes, then the scan itself took about 25 seconds. After that, expect roughly 10 to 30 seconds per photo, plus 1 to 2 seconds per card.
 
 **Reading the picture**
 - Each card gets an outline, a TCGdex card ID such as `sv03-215`, and a score. A higher score means a better match.
@@ -81,7 +81,7 @@ The 39 real test photos are not in this repository because most have no open lic
 |---|---|
 | `Unknown file extension ".ts"` | Node is too old. Check `node --version`. |
 | `Connection refused` or `502` during downloads | TCGdex is briefly unavailable. Wait and run the command again. |
-| `No such file ... pool.json` or `sets.json` | Run both download commands first. |
+| `Card data is missing` or `Set data is missing` | Run both download commands first. |
 | Scanner misses a card | Try a sharper, closer photo with less glare. |
 
 Please report wrong rulings and wrong scans as [issues](https://github.com/LowercaseSpoon/tcg_coach/issues).

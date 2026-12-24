@@ -11,6 +11,7 @@ MIX = str.maketrans('OoQDIl|iSBZ', '00001111582')  # letters the reader confuses
 class Reader:
     def __init__(self):
         from rapidocr import RapidOCR
+        if not (C / 'sets.json').exists(): raise SystemExit('Set data is missing. Run fetch_sets.py first.')
         self.ocr = RapidOCR(); self.sets = json.loads((C / 'sets.json').read_text()); self.by = {}
         for key, s in self.sets.items():
             for local, (cid, name, image) in s['cards'].items():

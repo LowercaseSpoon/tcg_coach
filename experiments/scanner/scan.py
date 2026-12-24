@@ -109,6 +109,7 @@ class Dino:
 
 class Index:
     def __init__(self, dino=None):
+        if not (C / 'pool.json').exists(): raise SystemExit('Card data is missing. Run fetch_refs.py first.')
         self.pool = json.loads((C / 'pool.json').read_text()); self.dino = dino; f = C / 'index.npz'
         if f.exists(): z = np.load(f); self.t, self.d = z['t'], z['d']
         if not f.exists() or (dino and not len(self.d)):
