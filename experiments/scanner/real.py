@@ -3,7 +3,7 @@ import collections, json, pathlib, sys, time
 import cv2
 from labels import EXACT, NAMES, GROUPS
 from number import Reader, choose
-from scan import Index, find_cards, straighten
+from scan import Index, find_cards, merge_same, straighten
 from words import Words
 
 P = pathlib.Path(__file__).parent; ix = Index(); rd = Reader(); wd = Words(ix); out = {}
@@ -12,7 +12,10 @@ BASE = '--base' in sys.argv; names = [a for a in sys.argv[1:] if a[0] != '-'] or
 if not names: sys.exit('No photos found. Put .jpg files in the photos folder first.')
 for n in names:
     img = cv2.imread(str(P / 'photos' / f'{n}.jpg')); t = time.time(); qs = find_cards(img, ix, low=0.45) if BASE else wd.find(img)
-    if not BASE: qs = qs + find_cards(img, ix, known=qs)
+    if not BASE:
+        qs = merge_same(qs, img, ix)
+        qs = qs + find_cards(img, ix, known=qs)
+        qs = merge_same(qs, img, ix)
     t1 = time.time(); got = []; view = img.copy()
     for q in qs:
         best, first, read = choose(ix, rd, img, q, [straighten(img, q, 0), straighten(img, q, 1)])

@@ -21,6 +21,88 @@ def iou(a, b):
     return inter / (cv2.contourArea(np.float32(a)) + cv2.contourArea(np.float32(b)) - inter + 1e-6)
 
 
+def overlap_frac(a, b):
+    a, b = np.float32(a).reshape(4, 2), np.float32(b).reshape(4, 2)
+    smaller = min(cv2.contourArea(a), cv2.contourArea(b))
+    if smaller <= 0: return 0.0
+    return float(cv2.intersectConvexConvex(a, b)[0]) / smaller
+
+
+def background_colour(img):
+    border = np.concatenate([img[:6].reshape(-1, 3), img[-6:].reshape(-1, 3), img[:, :6].reshape(-1, 3), img[:, -6:].reshape(-1, 3)])
+    return np.median(border.astype(np.float32), 0)
+
+
+def outline_mask(img, q):
+    mask = np.zeros(img.shape[:2], np.uint8)
+    cv2.fillConvexPoly(mask, np.int32(np.round(np.float32(q).reshape(4, 2))), 1)
+    return mask.astype(bool)
+
+
+def background_share(img, selected, bg, tol=34):
+    pix = img[selected].astype(np.float32)
+    if len(pix) < 20: return 0.0
+    return float((np.linalg.norm(pix - bg, axis=1) < tol).mean())
+
+
+def border_fit(img, q, bg, band=16, tol=34):
+    """Share of the outline that sits on a card-to-background edge, allowing a small fit error."""
+    q = order(q); side = min(float(np.linalg.norm(q[1] - q[0])), float(np.linalg.norm(q[3] - q[0])))
+    band = max(4, int(round(band * side / W))); good = total = 0; h, w = img.shape[:2]
+    for i in range(4):
+        p0, p1 = q[i], q[(i + 1) % 4]; vec = p1 - p0; length = float(np.linalg.norm(vec))
+        normal = np.float32([-vec[1], vec[0]]) / (length + 1e-6); mid = (p0 + p1) / 2
+        if cv2.pointPolygonTest(q, (float(mid[0] + normal[0] * 3), float(mid[1] + normal[1] * 3)), False) > 0: normal = -normal
+        for t in np.linspace(0.12, 0.88, max(10, int(length // 8))):
+            p = p0 + vec * t; total += 1; hit = False
+            for d in range(-band, band + 1):
+                xo, yo = np.round(p + normal * (d + 4)).astype(int); xi, yi = np.round(p + normal * (d - 4)).astype(int)
+                if not (0 <= xo < w and 0 <= yo < h and 0 <= xi < w and 0 <= yi < h): continue
+                out, inn = img[yo, xo].astype(np.float32), img[yi, xi].astype(np.float32)
+                if np.linalg.norm(out - bg) < tol and np.linalg.norm(inn - bg) >= tol: hit = True; break
+            good += hit
+    return good / max(total, 1)
+
+
+def picture_agree(img, a, b):
+    best = -1.0
+    for ra in (0, 1):
+        ta = thumb(straighten(img, a, ra))
+        for rb in (0, 1): best = max(best, float(ta @ thumb(straighten(img, b, rb))))
+    return best
+
+
+def same_card(img, a, b):
+    """True when two outlines are the same physical card. Card ID is not used."""
+    if overlap_frac(a, b) < 0.50: return False  # pile overlap of about a third stays two cards
+    if picture_agree(img, a, b) >= 0.80: return True
+    bg = background_colour(img); ma, mb = outline_mask(img, a), outline_mask(img, b)
+    only_a, only_b = background_share(img, ma & ~mb, bg), background_share(img, mb & ~ma, bg)
+    if max(only_a, only_b) >= 0.70 and min(only_a, only_b) <= 0.25: return True  # the extra outline hangs off the card
+    fa, fb = border_fit(img, a, bg), border_fit(img, b, bg)
+    return max(fa, fb) >= 0.55 and min(fa, fb) <= 0.42 and max(fa, fb) - min(fa, fb) >= 0.20
+
+
+def merge_same(qs, img=None, index=None):
+    """Keep one outline per physical card. Two copies side by side, or two overlapping different cards, stay separate."""
+    if len(qs) < 2: return list(qs)
+    if img is not None and index is not None:
+        looks = np.stack([thumb(straighten(img, q, r)) for q in qs for r in (0, 1)]) @ index.t.T
+        score = looks.max(1).reshape(-1, 2).max(1)
+        rank = sorted(range(len(qs)), key=lambda i: (-float(score[i]), cv2.contourArea(np.float32(qs[i])), i))
+    elif img is not None:
+        bg = background_colour(img)
+        rank = sorted(range(len(qs)), key=lambda i: (-border_fit(img, qs[i], bg), cv2.contourArea(np.float32(qs[i])), i))
+    else:
+        rank = sorted(range(len(qs)), key=lambda i: (cv2.contourArea(np.float32(qs[i])), i))
+    kept = []
+    for i in rank:
+        if img is None: duplicate = any(overlap_frac(qs[i], qs[k]) >= 0.98 for k in kept)
+        else: duplicate = any(same_card(img, qs[i], qs[k]) for k in kept)
+        if not duplicate: kept.append(i)
+    return [qs[i] for i in sorted(kept)]
+
+
 def outlines(img):
     """Every roughly card-shaped outline, including wrong ones such as artwork boxes or the whole binder page."""
     s = 1000 / max(img.shape[:2]); small = cv2.resize(img, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
