@@ -140,7 +140,9 @@ Code is in `experiments/scanner`. **All scenes were imitations made from clean c
 - **Imitation scenes were too kind.** Foil glare made the old finder throw away correct outlines, and overlapping cards had no outline to find.
 - New finder (`words.py`): each detail in the photo votes for a card and its position, then the card is fitted onto the photo. Handles overlap and foil with no trained model. Index is 119 MB.
 - No labelled card was mistaken for a different card. All 15 wrong printings had the right one in the top 3; 8 cards were not found.
-- Older cards, scored by name only: 39 of 50. These photos also gave one false card and counted one card twice, which hid its neighbour. Fix duplicates next.
+- Older cards, scored by name only: 39 of 50. These photos also gave one false card and counted one card twice, which hid its neighbour.
+- Default `real.py` now merges two outlines of the same physical card before identification: one outline and one JSON row per physical card. The merge uses the photo, not the card ID. A second fit that words.py can keep, including a shift of about a third or 40% of the card, becomes one result. Two copies of one printing stay two results, and two different cards that overlap stay two results. A leftover that `find_cards` can still emit, overlapping a known outline by less than 0.3, stays a separate result. A photo-free check (`check_merge.py`) covers those cases. The extra false card is still out of scope.
+- Private photos were not rerun: this clone has no `photos/`, `out/`, or scanner index, so the 218-card check, the older-card check, and the hidden-neighbour outline inspection were not run. The 89% / 96% figures are unchanged.
 - Reading the printed number (`number.py`, PP-OCR on ONNX, 30 MB): 20 of 20 confirmed readings were right. Confirmed on 15 of 17 cards at least 400 px wide, 5 of 62 at 150-400 px, 0 of 139 below 150 px.
 - Reading the card's language fixed most of the English/Japanese mix-ups on small cards.
 - Too slow so far: 9-27 s per photo to find cards, plus about 1.5 s per card. The prototype is unoptimised Python.

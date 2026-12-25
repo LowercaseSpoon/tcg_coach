@@ -110,7 +110,7 @@ Last updated 2026-12-24. The plan is one full first public release, built in the
 ### Missing
 
 #### 1. Finish the experiments
-- [ ] Scanner: stop counting one card twice
+- [x] Scanner: stop counting one card twice
 - [ ] Scanner: speed. It takes 9 to 27 seconds per photo, plus about 1.5 seconds per card
 - [ ] Scanner: set the "unknown card" cut-off again for the full card pool
 - [ ] Scanner: test real feeder and flatbed scans, and worn cards
